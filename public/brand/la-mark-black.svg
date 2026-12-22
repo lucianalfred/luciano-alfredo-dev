@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="LA — Luciano Alfredo">
+  <title>LA — Luciano Alfredo</title>
+  <defs><clipPath id="base"><rect x="0" y="0" width="48" height="40"/></clipPath></defs>
+  
+  <g clip-path="url(#base)" fill="none" stroke-width="4">
+    <path d="M25.5 29.5H36.5" stroke="#111111"/>
+    <path d="M10 6V38H22L31 12.5L40.6 41" stroke="#111111" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LA">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <defs><clipPath id="b"><rect x="0" y="0" width="48" height="40"/></clipPath></defs>
+  <g transform="translate(112 96) scale(6)"><g clip-path="url(#b)" fill="none" stroke-width="4">
+    <path d="M25.5 29.5H36.5" stroke="#FF4F1A"/>
+    <path d="M10 6V38H22L31 12.5L40.6 41" stroke="#F2F2EF" stroke-miterlimit="4"/>
+  </g></g>
+</svg>

@@ -1,0 +1,44 @@
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">01 — about</span>
+      <h2 id="about-title">about</h2>
+    </header>
+
+    <div class="grid">
+      <figure class="portrait" appReveal>
+        <img ngSrc="images/luciano-portrait" [loaderParams]="{ max: 780 }" width="780" height="975"
+          ngSrcset="480w, 780w" sizes="(max-width: 720px) 60vw, 24vw" alt="Portrait of Luciano Alfredo" />
+        <figcaption class="label">fig. 02 — luciano alfredo, luanda</figcaption>
+      </figure>
+
+      <div class="text">
+        <p class="statement" appReveal>
+          I am a software engineer interested in building systems that are robust, scalable and well
+          structured<span class="accent">.</span>
+        </p>
+        <div class="cols" appReveal="120">
+          <p class="body">
+            Most of my work happens on the backend: designing APIs, modelling data and deciding how services
+            talk to each other. I care about the parts of software that are easy to overlook — naming,
+            boundaries, failure handling — because they are what keep a system understandable as it grows.
+          </p>
+          <p class="body">
+            My main stack is Java and Spring Boot, with C# and .NET alongside it. Outside of production code I
+            study architecture, distributed systems and artificial intelligence, and I keep practising
+            algorithms and fundamentals.
+          </p>
+        </div>
+
+        <div class="focus" appReveal="200">
+          <span class="label">areas of focus</span>
+          <ol>
+            @for (f of focus; track f; let i = $index) {
+              <li><span class="label">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ f }}</li>
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

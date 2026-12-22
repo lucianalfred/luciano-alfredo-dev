@@ -1,0 +1,43 @@
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">04 — experience & education</span>
+      <h2 id="journey-title">journey</h2>
+    </header>
+
+    <div class="layout">
+      <div class="ledger">
+        @for (g of groups; track g.kind) {
+          <div class="group" appReveal>
+            <h3 class="label">{{ g.title }}</h3>
+            <ol>
+              @for (e of g.entries; track e.title) {
+                <li class="row">
+                  <span class="period label">{{ e.period ?? '—' }}</span>
+                  <div>
+                    <p class="title">{{ e.title }}</p>
+                    <p class="org">{{ e.org }}</p>
+                    <p class="note">{{ e.note }}</p>
+                  </div>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </div>
+
+      <div class="photos" appReveal="120">
+        <figure>
+          <img ngSrc="images/maratona-certificate" [loaderParams]="{ max: 576 }" width="576" height="720" disableOptimizedSrcset
+            alt="Luciano Alfredo and two teammates holding a certificate at the ISPTEC programming marathon" />
+          <figcaption class="label">fig. 03 — maratona · isptec</figcaption>
+        </figure>
+        <figure>
+          <img ngSrc="images/maratona-team" [loaderParams]="{ max: 576 }" width="576" height="720" disableOptimizedSrcset
+            alt="Luciano Alfredo and two teammates wearing the programming marathon t-shirt and badges" />
+          <figcaption class="label">fig. 04 — the team, vii edition</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

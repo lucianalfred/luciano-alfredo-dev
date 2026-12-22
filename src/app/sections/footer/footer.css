@@ -1,0 +1,10 @@
+.footer { margin-top: clamp(120px, 14vw, 220px); border-top: 1px solid var(--line); background: var(--surface); }
+.top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gutter); padding-block: 48px 72px; }
+.ident { display: flex; gap: 18px; align-items: flex-start; font-size: 30px; line-height: 1.02; letter-spacing: -0.03em; }
+.top ul { display: grid; gap: 6px; font-size: 17px; align-content: start; }
+.bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 20px; border-top: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .top { grid-template-columns: 1fr 1fr; }
+  .ident { grid-column: 1 / -1; }
+}

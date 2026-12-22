@@ -1,0 +1,35 @@
+.layout { display: grid; grid-template-columns: 1fr auto; gap: var(--gutter); align-items: center; }
+.big { font-size: clamp(38px, 6vw, 96px); line-height: 1; letter-spacing: -0.045em; max-width: 16ch; }
+
+/* round hardware-style button */
+.button {
+  position: relative;
+  width: clamp(180px, 20vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 0 0 12px var(--surface), 0 0 0 13px var(--line);
+  transition: transform var(--t-med) var(--ease), background var(--t-med) var(--ease);
+}
+.btn-label { font-size: clamp(26px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.03em; }
+.btn-sub { color: #6b6b66; }
+.ring { position: absolute; inset: -26px; border-radius: 50%; border: 1px dashed var(--line-strong); transition: transform 1.6s var(--ease), border-color var(--t-med); }
+.button:hover { background: var(--accent); transform: scale(0.97); }
+.button:hover .btn-sub { color: var(--white); }
+.button:hover .ring { transform: rotate(90deg); border-color: var(--accent); }
+.button:active { transform: scale(0.93); }
+
+.details { margin-top: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.details > div { padding: 16px 20px 0 0; display: grid; gap: 8px; }
+.details dd { font-size: 18px; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; justify-items: start; gap: 72px; }
+  .button { margin-left: 26px; }
+  .details { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+}

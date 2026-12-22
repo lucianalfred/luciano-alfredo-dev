@@ -1,0 +1,30 @@
+.board { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.primary, .secondary { background: var(--surface); padding: clamp(24px, 3vw, 44px); display: grid; align-content: start; gap: 18px; }
+.secondary { background: var(--paper); }
+.label { display: inline-flex; align-items: center; gap: 10px; }
+.led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.big { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; letter-spacing: -0.05em; }
+.mid { font-size: clamp(34px, 4vw, 64px); line-height: 0.95; letter-spacing: -0.045em; }
+
+.modules { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.module { padding: 22px 24px 32px 0; border-bottom: 1px solid var(--line); display: grid; align-content: start; gap: 14px; transition: background var(--t-med) var(--ease); }
+.module:not(:nth-child(3n + 1)) { padding-left: 24px; border-left: 1px solid var(--line); }
+.m-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.code { font-family: var(--font-mono); font-size: 12px; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--ink); }
+.m-glyph { width: 44px; height: 44px; color: var(--mute); transition: color var(--t-fast), transform var(--t-med) var(--ease); }
+.module:hover .m-glyph { color: var(--accent); transform: translateY(-3px); }
+.module h3 { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.03em; margin-top: 18px; }
+.m-sum { color: var(--mute); font-size: 15px; max-width: 34ch; }
+.items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.module:hover .tag { border-color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .board { grid-template-columns: 1fr; }
+  .modules { grid-template-columns: 1fr 1fr; }
+  .module:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+  .module:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .modules { grid-template-columns: 1fr; }
+  .module:nth-child(even) { padding-left: 0; border-left: 0; }
+}

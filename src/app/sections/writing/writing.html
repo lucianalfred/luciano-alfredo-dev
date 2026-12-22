@@ -1,0 +1,43 @@
+<section class="section" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">06 — writing / notes</span>
+      <h2 id="writing-title">writing</h2>
+    </header>
+
+    <div class="layout">
+      <div class="notebook" appReveal>
+        <app-glyph class="nb-glyph" name="notebook" />
+        @if (notes.length) {
+          <ol class="notes">
+            @for (n of notes; track n.url) {
+              <li>
+                <a [href]="n.url" target="_blank" rel="noopener">
+                  <span class="label">{{ n.date | date: 'yyyy.MM.dd' }} · {{ n.source }}</span>
+                  <span class="note-title">{{ n.title }}</span>
+                  <span class="label">{{ n.topic }}</span>
+                </a>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="lead">Technical notes and articles — including those published on LinkedIn — will be collected here.</p>
+          <p class="label status"><span class="dot" aria-hidden="true"></span>first notes in preparation</p>
+        }
+      </div>
+
+      <div appReveal="120">
+        <h3 class="label">topics</h3>
+        <ul class="topics">
+          @for (t of topics; track t.name; let i = $index) {
+            <li>
+              <span class="label">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              <span class="t-name">{{ t.name }}</span>
+              <span class="label">{{ t.count }} {{ t.count === 1 ? 'note' : 'notes' }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

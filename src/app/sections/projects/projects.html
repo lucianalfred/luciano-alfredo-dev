@@ -1,0 +1,91 @@
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">03 — selected projects · {{ count() }}</span>
+      <h2 id="projects-title">projects</h2>
+    </header>
+
+    <!-- featured pieces -->
+    @for (p of featured; track p.id; let odd = $odd) {
+      <article class="project" [id]="'project-' + p.id" [class.flip]="odd" [attr.aria-labelledby]="p.id + '-name'" appReveal>
+        <app-project-art class="plate" [art]="p.art" [name]="p.name" />
+        <div class="sheet">
+          <div class="sheet-top">
+            <span class="label">{{ p.code }}</span>
+            <span class="label">{{ p.category }}</span>
+          </div>
+          <h3 [id]="p.id + '-name'">{{ p.name }}</h3>
+          <p class="body">{{ p.description }}</p>
+
+          <dl class="spec">
+            @if (p.features.length) {
+              <div>
+                <dt class="label">features</dt>
+                <dd>
+                  <ul class="feat">
+                    @for (f of p.features; track f) { <li>{{ f }}</li> }
+                  </ul>
+                </dd>
+              </div>
+            }
+            @if (p.architecture) {
+              <div><dt class="label">architecture</dt><dd>{{ p.architecture }}</dd></div>
+            }
+            @if (p.stack.length) {
+              <div>
+                <dt class="label">stack</dt>
+                <dd class="tags">@for (s of p.stack; track s) { <span class="tag">{{ s }}</span> }</dd>
+              </div>
+            }
+          </dl>
+
+          @if (p.github) {
+            <a class="repo link" [href]="p.github" target="_blank" rel="noopener">view on github ↗</a>
+          }
+        </div>
+      </article>
+    }
+
+    <!-- 42 cursus -->
+    <article class="cursus" id="project-42-cursus" aria-labelledby="cursus-name" appReveal>
+      <div class="cursus-head">
+        <span class="label">P/05 — education · systems programming</span>
+        <h3 id="cursus-name"><span class="n42">42</span> cursus projects</h3>
+        <p class="body">
+          Projects from the software engineering curriculum at 42 — written mostly in C, close to the operating
+          system, and reviewed by peers before being accepted.
+        </p>
+      </div>
+      <ol class="tiles">
+        @for (c of cursus; track c.name; let i = $index) {
+          <li class="tile" [appReveal]="(i % 4) * 70">
+            <span class="label">{{ (i + 1).toString().padStart(2, '0') }} · {{ c.lang }}</span>
+            <span class="tile-name">{{ c.name }}</span>
+            <span class="tile-sum">{{ c.summary }}</span>
+          </li>
+        }
+      </ol>
+    </article>
+
+    <!-- in documentation -->
+    @if (drafts.length) {
+      <div class="drafts" appReveal>
+        <span class="label">also in the workshop — documentation in progress</span>
+        <ul>
+          @for (p of drafts; track p.id) {
+            <li class="project draft" [id]="'project-' + p.id">
+              <app-project-art class="mini" [art]="p.art" [name]="p.name" />
+              <div>
+                <span class="label">{{ p.code }} · {{ p.category }}</span>
+                <h3>{{ p.name }}</h3>
+                @if (p.github) {
+                  <a class="link" [href]="p.github" target="_blank" rel="noopener">github ↗</a>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

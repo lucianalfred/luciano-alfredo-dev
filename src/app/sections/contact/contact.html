@@ -1,0 +1,35 @@
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">07 — contact</span>
+      <h2 id="contact-title">contact</h2>
+    </header>
+
+    <div class="layout">
+      <p class="big" appReveal>
+        Have a system to build, or a team that cares about engineering<span class="accent">?</span> Let's talk.
+      </p>
+
+      @if (action(); as a) {
+        <a class="button" [href]="a.href" [attr.target]="a.external ? '_blank' : null" [attr.rel]="a.external ? 'noopener' : null" appReveal="150">
+          <span class="ring" aria-hidden="true"></span>
+          <span class="btn-label">write<br />to me</span>
+          <span class="label btn-sub">{{ links.email ? 'e-mail' : 'linkedin' }} ↗</span>
+        </a>
+      }
+    </div>
+
+    <dl class="details" appReveal>
+      @if (links.email) {
+        <div><dt class="label">e-mail</dt><dd><a class="link" [href]="'mailto:' + links.email">{{ links.email }}</a></dd></div>
+      }
+      @if (links.linkedin) {
+        <div><dt class="label">linkedin</dt><dd><a class="link" [href]="links.linkedin" target="_blank" rel="noopener">profile ↗</a></dd></div>
+      }
+      @if (links.github) {
+        <div><dt class="label">github</dt><dd><a class="link" [href]="links.github" target="_blank" rel="noopener">repositories ↗</a></dd></div>
+      }
+      <div><dt class="label">location</dt><dd>{{ profile.location }}</dd></div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <a class="ident" routerLink="/" fragment="top" aria-label="Back to top">
+        <app-la-mark [size]="56" />
+        <span>luciano<br />alfredo</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          @for (n of nav; track n.id) {
+            <li><a class="link" routerLink="/" [fragment]="n.id">{{ n.label }}</a></li>
+          }
+          <li><a class="link" routerLink="/brand">brand</a></li>
+        </ul>
+      </nav>
+      <ul class="social">
+        @if (links.github) { <li><a class="link" [href]="links.github" target="_blank" rel="noopener">github ↗</a></li> }
+        @if (links.linkedin) { <li><a class="link" [href]="links.linkedin" target="_blank" rel="noopener">linkedin ↗</a></li> }
+        @if (links.email) { <li><a class="link" [href]="'mailto:' + links.email">e-mail ↗</a></li> }
+      </ul>
+    </div>
+    <div class="bottom label">
+      <span>© {{ year }} luciano alfredo</span>
+      <span>software engineer · luanda, angola</span>
+      <a class="link" routerLink="/" fragment="top">back to top ↑</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap head">
+    <p class="badge">
+      <span class="badge-box">LA</span>
+      <span>{{ lc.role }}</span>
+    </p>
+
+    <h1 id="hero-title" class="title">
+      <span class="sr-only">{{ profile.name }} — {{ profile.role }}. </span>
+      <span aria-hidden="true">
+        @for (w of words; track $index) {
+          @if (!$first) {{{ ' ' }}}<span class="w"><span [style.--d]="$index">{{ w }}</span></span>
+        }<span class="w"><span class="accent" [style.--d]="words.length">.</span></span>
+      </span>
+      <span class="sr-only">{{ profile.statement }}</span>
+    </h1>
+
+    <a class="explore" routerLink="/" fragment="projects">explore the work</a>
+  </div>
+
+  <div class="wrap stage">
+    <figure class="photo">
+      <img ngSrc="images/luciano-work" [loaderParams]="{ max: 1200 }" width="1200" height="900" priority
+        ngSrcset="640w, 960w, 1200w" sizes="(max-width: 860px) 100vw, 80vw"
+        alt="Luciano Alfredo working on a laptop at a co-working space in Luanda" />
+      <span class="photo-tag label">fig. 01 — at work</span>
+    </figure>
+
+    <!-- Control panel strip -->
+    <div class="panel" role="group" aria-label="Profile summary">
+      <div class="cell cell-id">
+        <app-la-mark [size]="40" />
+        <span class="cell-text">
+          <strong>{{ lc.name }}</strong>
+          <span>{{ lc.role }} / {{ lc.role2 }}</span>
+        </span>
+      </div>
+      @for (k of knobs; track k; let i = $index) {
+        <div class="cell cell-knob">
+          <span class="knob" [style.--g]="i" aria-hidden="true"></span>
+          <span class="label">{{ k }}</span>
+        </div>
+      }
+      <div class="cell cell-loc">
+        <span class="label">location</span>
+        <span>{{ lc.location }}</span>
+        <span class="label clock"><span class="dot" aria-hidden="true"></span>{{ time() }} wat</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap intro">
+    <p class="lead">{{ profile.intro }}</p>
+    <ul class="meta">
+      @if (profile.availability) {
+        <li class="avail"><span class="dot" aria-hidden="true"></span>{{ profile.availability }}</li>
+      }
+      @if (profile.links.github) {
+        <li><a class="link" [href]="profile.links.github" target="_blank" rel="noopener">github ↗</a></li>
+      }
+      @if (profile.links.linkedin) {
+        <li><a class="link" [href]="profile.links.linkedin" target="_blank" rel="noopener">linkedin ↗</a></li>
+      }
+      <li><a class="link" routerLink="/" fragment="contact">contact →</a></li>
+    </ul>
+  </div>
+</section>

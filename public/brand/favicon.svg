@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 40 40" width="32" height="32">
+  <style>.s{stroke:#111}@media (prefers-color-scheme:dark){.s{stroke:#fff}}</style>
+  <defs><clipPath id="b"><rect x="0" y="0" width="48" height="40"/></clipPath></defs>
+  <g clip-path="url(#b)" fill="none" stroke-width="5">
+    <path d="M25.5 29.5H36.5" stroke="#FF4F1A"/>
+    <path class="s" d="M10 6V38H22L31 12.5L40.6 41" stroke-miterlimit="4"/>
+  </g>
+</svg>

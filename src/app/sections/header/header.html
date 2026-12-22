@@ -1,0 +1,68 @@
+<!-- Index header (desktop), in the spirit of a product catalogue -->
+<header class="index wrap" aria-label="Site">
+  <a class="ident" routerLink="/" fragment="top" aria-label="Luciano Alfredo — home">
+    <app-la-mark class="draw" [size]="44" />
+    <span class="ident-text">
+      <span class="ident-name">luciano<br />alfredo</span>
+      <span class="ident-meta">{{ role }}</span>
+    </span>
+  </a>
+
+  <nav class="index-nav" aria-label="Primary">
+    @for (item of nav; track item.id) {
+      <div class="col" [class.is-active]="active() === item.id">
+        @if (glyphFor(item.id); as g) {
+          <app-glyph class="col-glyph" [name]="g" />
+        }
+        <div>
+          <a class="col-title" routerLink="/" [fragment]="item.id">{{ item.label }}</a>
+          <ul>
+            @for (s of item.sub; track s.label) {
+              <li><a class="link" routerLink="/" [fragment]="s.fragment">{{ s.label }}</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </nav>
+
+  <p class="micro" lang="pt">
+    engenharia de software em luanda. sistemas, apis e aplicações construídos com rigor, simplicidade e
+    propósito. cada projecto é tratado como uma peça de engenharia.
+  </p>
+</header>
+
+<!-- Compact bar: always on mobile, slides in on desktop after scrolling -->
+<div class="bar" [class.show]="compact()" [class.open]="menuOpen()">
+  <div class="bar-inner wrap">
+    <a class="bar-ident" routerLink="/" fragment="top" (click)="close()">
+      <app-la-mark [size]="26" />
+      <span>luciano alfredo</span>
+    </a>
+    <nav class="bar-nav" aria-label="Primary (compact)">
+      @for (item of nav; track item.id) {
+        <a routerLink="/" [fragment]="item.id" [class.is-active]="active() === item.id">{{ item.label }}</a>
+      }
+    </nav>
+    <button class="menu-btn" type="button" (click)="toggle()" [attr.aria-expanded]="menuOpen()" aria-controls="menu">
+      <span class="label">{{ menuOpen() ? 'close' : 'menu' }}</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile menu -->
+<div id="menu" class="menu" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+  <nav class="wrap" aria-label="Menu">
+    <ol>
+      @for (item of nav; track item.id; let i = $index) {
+        <li [style.--i]="i">
+          <a routerLink="/" [fragment]="item.id" (click)="close()">
+            <span class="label">0{{ i + 1 }}</span>{{ item.label }}
+          </a>
+        </li>
+      }
+    </ol>
+    <p class="label menu-foot">{{ profile.location }}</p>
+  </nav>
+</div>

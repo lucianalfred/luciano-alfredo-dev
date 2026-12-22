@@ -1,0 +1,39 @@
+<section class="section" id="expertise" aria-labelledby="expertise-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">02 — technical expertise</span>
+      <h2 id="expertise-title">expertise</h2>
+    </header>
+
+    <div class="board" appReveal>
+      <div class="primary">
+        <span class="label"><span class="led" aria-hidden="true"></span>{{ stack.primary.note }}</span>
+        <p class="big">{{ stack.primary.label }}</p>
+        <p class="body">Building backend services and REST APIs on the JVM — the stack I reach for first.</p>
+      </div>
+      <div class="secondary">
+        <span class="label">{{ stack.complementary.note }}</span>
+        <p class="mid">{{ stack.complementary.label }}</p>
+        <p class="body">Used alongside Java for backend services and applications on .NET.</p>
+      </div>
+    </div>
+
+    <ul class="modules">
+      @for (g of groups; track g.code; let i = $index) {
+        <li class="module" [appReveal]="(i % 3) * 90">
+          <div class="m-top">
+            <span class="code">{{ g.code }}</span>
+            <app-glyph class="m-glyph" [name]="g.glyph" />
+          </div>
+          <h3>{{ g.title }}</h3>
+          <p class="m-sum">{{ g.summary }}</p>
+          <ul class="items" [attr.aria-label]="g.title + ' technologies'">
+            @for (it of g.items; track it) {
+              <li class="tag">{{ it }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

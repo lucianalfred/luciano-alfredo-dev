@@ -1,11 +1,18 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { IMAGE_LOADER } from '@angular/common';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { localImageLoader } from './shared/image-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration()
-  ]
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
+    provideClientHydration(withEventReplay()),
+    { provide: IMAGE_LOADER, useValue: localImageLoader },
+  ],
 };

@@ -1,0 +1,23 @@
+<section class="section" id="interests" aria-labelledby="interests-title">
+  <div class="wrap">
+    <header class="section-head" appReveal>
+      <span class="label">05 — engineering interests</span>
+      <h2 id="interests-title">what i study</h2>
+    </header>
+
+    <div class="layout">
+      <p class="lead intro" appReveal>
+        Subjects I read about, practise and follow closely — the long-term curriculum behind the day-to-day work.
+      </p>
+      <ol class="list">
+        @for (it of items; track it.title; let i = $index) {
+          <li [appReveal]="i * 40">
+            <span class="label idx">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="name">{{ it.title }}</span>
+            <span class="label note">{{ it.note }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

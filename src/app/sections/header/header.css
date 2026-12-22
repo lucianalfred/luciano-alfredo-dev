@@ -1,0 +1,94 @@
+:host { display: block; }
+
+/* ---------- index header ---------- */
+.index {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.1fr) 5fr minmax(150px, 0.9fr);
+  gap: clamp(20px, 2.5vw, 40px);
+  padding-top: 28px;
+  padding-bottom: 28px;
+  animation: drop var(--t-slow) var(--ease) both;
+}
+
+.ident { display: flex; gap: 16px; align-items: flex-start; }
+.ident-text { display: grid; gap: 10px; }
+.ident-name { font-size: 30px; line-height: 1.02; letter-spacing: -0.03em; }
+.ident-meta, .col ul, .micro { font-size: 13px; color: var(--mute); }
+
+.index-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); }
+.col { display: flex; gap: 14px; align-items: flex-start; }
+.col-glyph { width: 40px; height: 52px; flex: none; color: var(--ink-2); transition: color var(--t-fast); }
+.col:hover .col-glyph, .col.is-active .col-glyph { color: var(--accent); }
+.col-title { display: block; font-size: 30px; line-height: 1; letter-spacing: -0.03em; margin-bottom: 12px; transition: color var(--t-fast); }
+.col-title:hover, .col.is-active .col-title { color: var(--accent); }
+.col ul { display: grid; gap: 2px; line-height: 1.35; }
+.col ul a:hover { color: var(--ink); }
+
+.micro { font-family: var(--font-mono); font-size: 10px; line-height: 1.55; letter-spacing: 0.02em; max-width: 26ch; }
+
+@media (max-width: 1360px) {
+  .col-glyph { display: none; }
+}
+@media (max-width: 1100px) {
+  .index { grid-template-columns: 1fr 3fr; }
+  .micro { display: none; }
+}
+
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- compact bar ---------- */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--bar-h);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-100%);
+  transition: transform var(--t-med) var(--ease);
+}
+.bar.show, .bar.open { transform: none; }
+.bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.bar-ident { display: flex; align-items: center; gap: 12px; font-size: 16px; letter-spacing: -0.01em; }
+.bar-nav { display: flex; gap: 28px; font-size: 15px; }
+.bar-nav a { color: var(--mute); transition: color var(--t-fast); }
+.bar-nav a:hover { color: var(--ink); }
+.bar-nav a.is-active { color: var(--accent-ink); }
+
+.menu-btn { display: none; align-items: center; gap: 12px; height: 40px; }
+.burger { position: relative; width: 22px; height: 10px; }
+.burger i { position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink); transition: transform var(--t-med) var(--ease), top var(--t-med) var(--ease); }
+.burger i:first-child { top: 0; }
+.burger i:last-child { top: 8px; }
+.open .burger i:first-child { top: 4px; transform: rotate(45deg); }
+.open .burger i:last-child { top: 4px; transform: rotate(-45deg); }
+
+/* ---------- mobile menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--paper);
+  padding-top: calc(var(--bar-h) + 32px);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease), visibility 0s linear var(--t-med);
+}
+.menu.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.menu ol { display: grid; border-top: 1px solid var(--line); }
+.menu li { border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(12px); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); transition-delay: calc(var(--i) * 50ms); }
+.menu.open li { opacity: 1; transform: none; }
+.menu li a { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; font-size: clamp(40px, 12vw, 64px); line-height: 1; letter-spacing: -0.04em; }
+.menu li a:active { color: var(--accent); }
+.menu-foot { margin-top: 28px; }
+
+@media (max-width: 860px) {
+  .index { display: none; }
+  .bar { transform: none; }
+  .bar-nav { display: none; }
+  .menu-btn { display: inline-flex; }
+}
+@media (min-width: 861px) {
+  .menu { display: none; }
+}

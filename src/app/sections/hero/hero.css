@@ -17,15 +17,50 @@
 
 /* stage: photo + panel, like a product shot */
 .stage { margin-top: clamp(56px, 8vw, 120px); display: grid; justify-items: center; }
-.photo { position: relative; width: min(100%, 680px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); animation: fade 1.2s var(--ease) 0.5s both; }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); animation: settle 2.2s var(--ease) 0.5s both; }
-.photo-tag { position: absolute; left: 14px; bottom: 12px; color: var(--white); mix-blend-mode: difference; }
+/* round portrait, framed like one of the panel's knobs: ring, tick, indicator */
+.photo { --ring: clamp(14px, 2vw, 22px); display: grid; justify-items: center; gap: calc(var(--ring) + 22px); margin: 0; animation: fade 1.2s var(--ease) 0.5s both; }
+.disc {
+  position: relative;
+  display: block;
+  width: min(72vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.disc::before { /* outer ring */
+  content: '';
+  position: absolute;
+  inset: calc(var(--ring) * -1);
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+.disc::after { /* accent indicator, top centre — same as the knobs */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ring) * -1 - 6px);
+  width: 1.5px;
+  height: 12px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.disc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--paper-2);
+  transform: scale(1.04);
+  animation: settle 2.2s var(--ease) 0.5s both;
+}
+.photo-tag { color: var(--mute); text-align: center; }
 
 .panel {
   position: relative;
   z-index: 1;
   width: min(100%, 1320px);
-  margin-top: -56px;
+  margin-top: clamp(56px, 7vw, 96px);
   display: grid;
   grid-template-columns: 2.4fr repeat(5, 1fr) 1.6fr;
   gap: 1px;
@@ -76,8 +111,7 @@
   .hero { padding-top: calc(var(--bar-h) + 40px); }
   .head { justify-items: start; text-align: left; }
   .title { max-width: none; }
-  .photo { aspect-ratio: 4 / 5; }
-  .panel { margin-top: -28px; width: calc(100% - 16px); border-radius: 12px; }
+  .panel { margin-top: 48px; border-radius: 12px; }
   .cell { min-height: 92px; padding: 12px 6px; }
   .cell-id { padding: 16px; }
   .cell-loc { padding: 14px 16px; min-height: 0; }

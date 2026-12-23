@@ -20,10 +20,12 @@
 
   <div class="wrap stage">
     <figure class="photo">
-      <img ngSrc="images/luciano-hero" [loaderParams]="{ max: 1080 }" width="1080" height="1350" priority
-        ngSrcset="640w, 960w, 1080w" sizes="(max-width: 860px) 100vw, 680px"
-        alt="Luciano Alfredo in a dark suit with a participant badge, standing in front of an event backdrop" />
-      <span class="photo-tag label">fig. 01 — luciano alfredo</span>
+      <span class="disc">
+        <img ngSrc="images/luciano-hero" [loaderParams]="{ max: 700 }" width="700" height="700" priority
+          ngSrcset="480w, 700w" sizes="(max-width: 860px) 72vw, 460px"
+          alt="Portrait of Luciano Alfredo in a dark suit with a participant badge, in front of an event backdrop" />
+      </span>
+      <figcaption class="photo-tag label">fig. 01 — luciano alfredo</figcaption>
     </figure>
 
     <!-- Control panel strip -->

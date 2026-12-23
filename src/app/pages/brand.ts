@@ -53,7 +53,7 @@ interface Asset { file: string; name: string; use: string; bg: 'paper' | 'white'
     .tile { overflow: hidden; } .tile img { max-height: 140px; max-width: 100%; }
     .bg-white { background: #ffffff; } .bg-paper { background: #ebebe7; }
     .bg-ink { background: #111111; border-color: var(--line-strong); }
-    .bg-photo { background: url(/images/luciano-work-640.webp) center / cover; }
+    .bg-photo { background: url(/images/luciano-hero-640.webp) center / cover; }
     li p:first-of-type { margin-top: 10px; }
     .back { margin-top: 80px; }
     @media (max-width: 720px) { .concept { grid-template-columns: 1fr; } .concept app-la-mark { width: 160px !important; height: 160px !important; } }

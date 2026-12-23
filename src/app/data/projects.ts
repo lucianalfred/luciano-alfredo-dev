@@ -120,4 +120,11 @@ export const JOURNEY: JourneyEntry[] = [
     note: 'Team participation in the programming marathon.',
     kind: 'event',
   },
+  {
+    period: null,
+    title: 'AOCPC — Angolan Collegiate Programming Contest',
+    org: 'ISPTEC · Luanda',
+    note: 'Team participation in the national collegiate programming contest.',
+    kind: 'event',
+  },
 ];

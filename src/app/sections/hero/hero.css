@@ -17,8 +17,8 @@
 
 /* stage: photo + panel, like a product shot */
 .stage { margin-top: clamp(56px, 8vw, 120px); display: grid; justify-items: center; }
-.photo { position: relative; width: min(100%, 1180px); aspect-ratio: 4 / 3; max-height: 78vh; overflow: hidden; background: var(--paper-2); animation: fade 1.2s var(--ease) 0.5s both; }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; transform: scale(1.04); animation: settle 2.2s var(--ease) 0.5s both; }
+.photo { position: relative; width: min(100%, 680px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); animation: fade 1.2s var(--ease) 0.5s both; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); animation: settle 2.2s var(--ease) 0.5s both; }
 .photo-tag { position: absolute; left: 14px; bottom: 12px; color: var(--white); mix-blend-mode: difference; }
 
 .panel {
@@ -76,8 +76,7 @@
   .hero { padding-top: calc(var(--bar-h) + 40px); }
   .head { justify-items: start; text-align: left; }
   .title { max-width: none; }
-  .photo { aspect-ratio: 4 / 4.4; max-height: none; }
-  .photo img { object-position: 22% 40%; }
+  .photo { aspect-ratio: 4 / 5; }
   .panel { margin-top: -28px; width: calc(100% - 16px); border-radius: 12px; }
   .cell { min-height: 92px; padding: 12px 6px; }
   .cell-id { padding: 16px; }

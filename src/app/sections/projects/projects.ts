@@ -1,18 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { ProjectArt } from '../../shared/project-art';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { CURSUS, PROJECTS } from '../../data/projects';
+import { CURSUS } from '../../data/projects';
 
 @Component({
   selector: 'app-projects',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ProjectArt, RevealDirective],
+  imports: [RevealDirective],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })
 export class Projects {
-  protected readonly featured = PROJECTS.filter((p) => !p.draft);
-  protected readonly drafts = PROJECTS.filter((p) => p.draft);
   protected readonly cursus = CURSUS;
-  protected readonly count = computed(() => PROJECTS.length + 1);
+  protected tileId(name: string): string {
+    return 'project-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  }
 }

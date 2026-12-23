@@ -42,9 +42,9 @@ export const PROFILE: Profile = {
     'and code that stays simple to read, test and operate.',
   availability: null,
   links: {
-    github: null,
-    linkedin: null,
-    email: null,
+    github: 'https://github.com/lucianalfred',
+    linkedin: 'https://www.linkedin.com/in/luciano-alfredo-7babbb216/',
+    email: 'lucianalfredev@gmail.com',
   },
 };
 
@@ -68,9 +68,9 @@ export const NAV: NavItem[] = [
     id: 'projects',
     label: 'projects',
     sub: [
-      { label: 'deliverylab', fragment: 'project-deliverylab' },
-      { label: '42 cursus', fragment: 'project-42-cursus' },
-      { label: 'rpo-ai', fragment: 'project-rpo-ai' },
+      { label: '42 common core', fragment: 'project-42-cursus' },
+      { label: 'minishell', fragment: 'project-minishell' },
+      { label: 'philosophers', fragment: 'project-philosophers' },
     ],
   },
   {

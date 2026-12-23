@@ -4,7 +4,7 @@ import { IMAGE_LOADER } from '@angular/common';
 import { App } from './app';
 import { Home } from './pages/home';
 import { localImageLoader } from './shared/image-loader';
-import { PROJECTS } from './data/projects';
+import { CURSUS } from './data/projects';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -46,13 +46,24 @@ describe('Home', () => {
     }
   });
 
-  it('renders every project without inventing links', async () => {
+  it('renders only the 42 Common Core projects, without invented links', async () => {
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    for (const p of PROJECTS) expect(el.textContent).toContain(p.name);
-    const githubLinks = el.querySelectorAll('a[href*="github.com"]').length;
-    expect(githubLinks).toBe(PROJECTS.filter((p) => p.github).length);
+    for (const c of CURSUS) expect(el.textContent).toContain(c.name);
+    expect(el.querySelectorAll('#projects .tile').length).toBe(CURSUS.length);
+    expect(el.querySelector('#project-minishell')).toBeTruthy();
+    expect(el.querySelectorAll('#projects a[href*="github.com"]').length).toBe(0);
+  });
+
+  it('shows the confirmed contact links', async () => {
+    const fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+    const contact = (fixture.nativeElement as HTMLElement).querySelector('#contact')!;
+    const hrefs = [...contact.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('mailto:lucianalfredev@gmail.com');
+    expect(hrefs).toContain('https://www.linkedin.com/in/luciano-alfredo-7babbb216/');
+    expect(hrefs).toContain('https://github.com/lucianalfred');
   });
 });
 
